@@ -31,6 +31,16 @@ tags:
 
 ---
 
+## 辅助文档
+
+> 以下文档提供更详细的参考，在使用 skill 时按需查阅：
+
+- [references/gherkin-syntax.md](./references/gherkin-syntax.md) — Gherkin 语法速查（含关键词、Examples 表、Background、Rule 等）
+- [references/bdd-examples.md](./references/bdd-examples.md) — 各领域示例（电商/支付/社交/CRM，共 5 个完整 Feature）
+- [references/anti-patterns.md](./references/anti-patterns.md) — 常见 BDD 反模式（需求采集/编写/架构/协作/工具 5 大类）
+
+---
+
 ## 快速开始
 
 ```
@@ -392,49 +402,78 @@ PRD: "包含登录、注册、个人中心、订单管理"
 
 ### 模板内容
 
-```markdown
-# BDD Feature 模板
+> **重要**：输出模板应为可直接使用的 `.feature` 文件（Gherkin 格式），而非 Markdown 说明文档。
 
-## 填写说明
+```gherkin
+# 本文件为 BDD Feature 模板
+# 使用方式：复制此文件，按 [填写] 提示替换内容
+# 生成时间: {timestamp}
 
-- Feature: 一个功能模块
-- Scenario: 一个具体场景（成功或异常）
-- Given: 前提条件，描述初始状态（不超过 3 句话）
-- When: 用户动作，描述具体行为（不超过 1 句话）
-- Then: 预期结果，描述可见变化（不超过 2 句话）
+Feature: [功能名称]
 
-## Feature: [功能名称]
+  # ========== 成功场景 ==========
+  # 主流程：用户最常做的 1 件事
+  Scenario: [成功-简要描述]
+    Given 用户已 [前置条件]
+    When 用户执行 [操作]
+    Then 系统 [预期结果]
 
-### Scenario 1: [成功场景描述]
-- **Given**: [用户已 X，处于 Y 状态]
-- **When**: [用户执行 Z 操作]
-- **Then**: [系统显示/返回 W]
+  # ========== 异常场景（必填）==========
+  # 异常 1：输入校验失败
+  Scenario: [异常-输入校验]
+    Given [前提条件]
+    When 用户输入 [无效数据]
+    Then 系统提示 "[错误信息]"，不执行操作
 
-### Scenario 2: [异常-输入校验]
-- **Given**: [初始状态]
-- **When**: [用户输入无效数据 X]
-- **Then**: [系统提示错误，不执行操作]
+  # 异常 2：权限不足
+  Scenario: [异常-权限不足]
+    Given 用户未登录 / 无权限
+    When 用户执行 [操作]
+    Then 系统提示 "[权限不足]"，拒绝操作
 
-### Scenario 3: [异常-权限校验]
-- **Given**: [无权限状态]
-- **When**: [用户尝试操作]
-- **Then**: [系统拒绝，显示权限不足]
+  # 异常 3：业务规则冲突
+  Scenario: [异常-业务规则]
+    Given [违反规则的初始状态]
+    When 用户执行 [操作]
+    Then 系统提示 "[规则说明]"，不执行操作
 
-### Scenario 4: [异常-业务规则]
-- **Given**: [业务规则限制状态]
-- **When**: [用户操作违反规则]
-- **Then**: [系统拒绝，说明规则]
+  # ========== 边界场景（建议）==========
+  # 边界 1：空值
+  Scenario: [边界-空值]
+    Given [任意状态]
+    When 用户输入为空
+    Then 系统提示 "[字段]为必填项"
 
-### Scenario 5: [边界-空值]
-- **Given**: [任意状态]
-- **When**: [用户输入为空]
-- **Then**: [系统提示必填]
+  # 边界 2：超长输入
+  Scenario: [边界-超长输入]
+    Given [任意状态]
+    When 用户输入超过 [N] 字符
+    Then 系统提示 "输入内容不能超过 [N] 字符"
 
-### Scenario 6: [边界-超长输入]
-- **Given**: [任意状态]
-- **When**: [用户输入超过 N 字符]
-- **Then**: [系统截断或提示超长]
+  # ========== [可选：数据参数化] ==========
+  # 当多个场景仅数据不同时，使用 Scenario Outline
+  # Scenario Outline: [参数化场景描述]
+  #   Given 用户已注册，账号"<account>"，密码"<password>"
+  #   When 用户输入账号"<account>"和密码"<password>"登录
+  #   Then 登录结果为 "<result>"
+  #
+  #   Examples:
+  #     | account      | password | result   |
+  #     | 13800138000  | Abc123   | 成功     |
+  #     | 13800138000  | 错误密码 | 密码错误 |
 ```
+
+### 填写指南
+
+| 字段 | 填写规范 | 示例 |
+|------|---------|------|
+| Feature | 功能模块名，用中文 | Feature: 用户登录 |
+| Scenario | 场景描述，1句话 | Scenario: 登录成功 |
+| Given | 具体前提，含测试数据 | Given 用户已注册，手机号"13800138000"，密码"Abc123" |
+| When | 用户动作，1句话 | When 输入手机号和密码登录 |
+| Then | 可验证结果，含具体断言 | Then 跳转主页，显示"欢迎回来" |
+
+> **技巧**：Given/When/Then 都应有具体数据，而非"[填写]"这种泛指。
 
 ### 反模式实例
 
