@@ -64,6 +64,8 @@ bdd parse PRD.md    # or: prd转bdd
 bdd template        # or: bdd模板
 ```
 
+> **中文用户**: [中文版 README](./README_zh.md)
+
 ---
 
 ## 📖 Trigger Words
@@ -155,6 +157,23 @@ Bot: ✅ 已生成 6 个 Scenario：
 
 📁 输出路径：~/.bdd-skill/auth/01-登录.feature
 ```
+
+---
+
+## About
+
+**bdd-skill** is a Hermes-native skill that helps teams write BDD (Behavior-Driven Development) scenarios using Gherkin syntax. It transforms vague requirements into structured, human-readable scenarios through three modes:
+
+- **Q&A Mode** — Guided 7-step conversation with recommended answers
+- **PRD Parse Mode** — Batch convert existing PRD documents
+- **Template Mode** — Output ready-to-use BDD templates
+
+**Key differentiators:**
+- Built-in quality scoring (5-dimension self-review)
+- Breakpoint recovery (resume from where you left off)
+- Bilingual triggers (Chinese + English)
+- Scenario Outline auto-merging for similar test data
+- File safety (auto-backup before overwrite)
 
 ---
 

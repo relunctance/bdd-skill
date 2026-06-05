@@ -316,4 +316,4 @@ Feature: {功能名称}
 ## 参考链接
 
 - [Cucumber Gherkin Reference](https://cucumber.io/docs/gherkin/)
-- [Cucumber Best Practices](https://cucumber.io/docs/bdd/best-practices/)
+- [Cucumber Best Practices](https://cucumber.io/docs/bdd/)
