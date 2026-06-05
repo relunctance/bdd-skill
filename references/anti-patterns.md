@@ -390,4 +390,4 @@ BDD（共识工具）：
 ## 参考
 
 - [Cucumber Anti-Patterns](https://cucumber.io/docs/bdd/)
-- [Gherkin Pitfalls](https://toolqa.com/gherkin-pitfalls/)
+- [Common Gherkin Mistakes (ToolsQA)](https://www.toolsqa.com/specflow/gherkin/)
