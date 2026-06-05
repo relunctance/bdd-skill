@@ -5,6 +5,8 @@
 [![platforms](https://img.shields.io/badge/platforms-hermes-blue.svg)](https://github.com/relunctance/bdd-skill)
 [![category](https://img.shields.io/badge/category-productivity-purple.svg)](https://github.com/relunctance/bdd-skill)
 
+📖 [中文版 README](README_zh.md)
+
 > BDD (Gherkin) Requirements Document Generator — Turn business requirements into human-readable BDD scenarios
 
 **bdd-skill** generates structured BDD (Behavior-Driven Development) documents from business requirements. It helps business stakeholders and developers speak the same language through clear, executable specifications.
